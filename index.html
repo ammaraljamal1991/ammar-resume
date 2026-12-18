@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ammar Aljamal — Computer Engineer & Oracle APEX Developer</title>
+<meta name="description" content="Resume of Ammar Aljamal — Computer Engineer, Web Developer and System Architect specializing in Oracle APEX, Laravel, Vue.js and Unity. Hospital management, HRMS and inventory systems." />
+<meta property="og:title" content="Ammar Aljamal — Computer Engineer & Oracle APEX Developer" />
+<meta property="og:description" content="Web Developer & System Architect — Oracle APEX, Laravel, Vue.js. Hospital, HRMS and Inventory systems." />
+<meta property="og:type" content="profile" />
+<meta name="theme-color" content="#0b1020" />
+<script>
+  /* Choose language before first paint: ?lang= → saved choice → browser language */
+  (function () {
+    var d = document.documentElement, lang = 'en';
+    try {
+      var q = new URLSearchParams(location.search).get('lang');
+      var saved = localStorage.getItem('resume-lang');
+      if (q === 'ar' || q === 'en') lang = q;
+      else if (saved === 'ar' || saved === 'en') lang = saved;
+      else if ((navigator.language || '').toLowerCase().indexOf('ar') === 0) lang = 'ar';
+    } catch (e) {}
+    d.setAttribute('data-lang', lang);
+    d.setAttribute('lang', lang);
+    d.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    d.classList.add('js');
+  })();
+</script>
+<style>
+  /* ============ FONTS (self-hosted) ============ */
+  @font-face{font-family:"Inter";src:url(assets/fonts/inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"Inter";src:url(assets/fonts/inter-600.woff2) format("woff2");font-weight:600;font-display:swap}
+  @font-face{font-family:"Inter";src:url(assets/fonts/inter-700.woff2) format("woff2");font-weight:700 900;font-display:swap}
+  @font-face{font-family:"Plex Arabic";src:url(assets/fonts/plex-arabic-400.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"Plex Arabic";src:url(assets/fonts/plex-arabic-600.woff2) format("woff2");font-weight:600;font-display:swap}
+  @font-face{font-family:"Plex Arabic";src:url(assets/fonts/plex-arabic-700.woff2) format("woff2");font-weight:700 900;font-display:swap}
+
+  /* ============ TOKENS ============ */
+  :root{
+    --bg:#0b1020;
+    --text:#e8ecf7;
+    --muted:#9aa7c7;
+    --accent:#5b8cff;
+    --accent-2:#22d3ee;
+    --border:rgba(255,255,255,.09);
+    --radius:18px;
+    --nav-gap:12px;
+  }
+
+  *{box-sizing:border-box}
+
+  html{scroll-behavior:smooth; scroll-padding-top:96px}
+
+  body{
+    margin:0;
+    padding-bottom:56px;
+    font-family:"Inter","Plex Arabic",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    line-height:1.65;
+    color:var(--text);
+    background:var(--bg);
+    -webkit-font-smoothing:antialiased;
+  }
+  html[data-lang="ar"] body{font-family:"Plex Arabic","Inter",ui-sans-serif,system-ui,"Segoe UI",Tahoma,Arial,sans-serif; line-height:1.8}
+
+  /* language visibility */
+  html[data-lang="ar"] .en, html:not([data-lang="ar"]) .ar{display:none !important}
+  .print-only{display:none}
+
+  body::before{
+    content:"";
+    position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(620px 420px at 12% -5%, rgba(91,140,255,.22), transparent 62%),
+      radial-gradient(720px 520px at 88% 6%, rgba(34,211,238,.15), transparent 62%),
+      radial-gradient(640px 520px at 50% 105%, rgba(139,92,246,.14), transparent 62%);
+  }
+
+  .wrap{width:min(1040px, 100% - 40px); margin-inline:auto}
+
+  /* ============ FLOATING PILL NAV ============ */
+  .pill-nav{
+    position:fixed; top:var(--nav-gap); left:50%; transform:translateX(-50%);
+    z-index:100; display:flex; align-items:center; gap:4px;
+    width:max-content; max-width:min(860px, calc(100vw - 28px));
+    padding:6px;
+    border:1px solid var(--border); border-radius:9999px;
+    background:rgba(17,24,48,.55);
+    -webkit-backdrop-filter:blur(12px) saturate(140%);
+    backdrop-filter:blur(12px) saturate(140%);
+    box-shadow:0 10px 30px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.06);
+    overflow-x:auto; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    transition:box-shadow .3s ease, background .3s ease;
+  }
+  .pill-nav::-webkit-scrollbar{display:none}
+  .pill-nav.scrolled{background:rgba(13,19,40,.72); box-shadow:0 14px 38px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.07)}
+
+  .pill-nav a, .lang-btn{
+    flex:0 0 auto; padding:9px 16px; border-radius:9999px;
+    font:inherit; font-size:.86rem; font-weight:650; letter-spacing:.2px;
+    white-space:nowrap; color:var(--muted); text-decoration:none;
+    transition:color .22s ease, background .22s ease;
+  }
+  .pill-nav a:hover{color:var(--text); background:rgba(255,255,255,.07)}
+  .pill-nav a:focus-visible, .lang-btn:focus-visible, .btn:focus-visible{outline:2px solid var(--accent-2); outline-offset:2px}
+  .pill-nav a.active{
+    color:#04102b;
+    background:linear-gradient(135deg, var(--accent-2), var(--accent));
+    box-shadow:0 4px 16px rgba(91,140,255,.38);
+  }
+  .lang-btn{
+    cursor:pointer; color:var(--text);
+    background:rgba(255,255,255,.06); border:1px solid var(--border);
+    margin-inline-end:4px; padding:8px 14px;
+  }
+  .lang-btn:hover{border-color:rgba(34,211,238,.5); background:rgba(34,211,238,.1)}
+
+  /* ============ LAYOUT ============ */
+  main{padding-top:104px}
+  section{padding:52px 0}
+
+  .eyebrow{margin:0; font-size:.72rem; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:var(--accent-2)}
+  html[data-lang="ar"] .eyebrow{letter-spacing:0; font-size:.85rem}
+
+  h2{margin:.35rem 0 0; font-size:clamp(1.45rem,3.2vw,2rem); line-height:1.25; letter-spacing:-.02em}
+  html[data-lang="ar"] h1, html[data-lang="ar"] h2, html[data-lang="ar"] h3{letter-spacing:0}
+
+  .sec-head{margin-bottom:26px}
+  .sec-head p.sub{margin:.5rem 0 0; color:var(--muted); max-width:62ch}
+
+  /* ============ HERO ============ */
+  .hero{padding-top:16px}
+  h1{
+    margin:.15em 0 .05em;
+    font-size:clamp(2.4rem,7vw,4.1rem); line-height:1.1; letter-spacing:-.035em;
+    background:linear-gradient(120deg,#ffffff 8%,#a9c2ff 55%,#7ee7f7 92%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .role{margin:0 0 1rem; font-size:clamp(1.05rem,2.4vw,1.3rem); font-weight:600; color:#b9c8ee}
+  .lede{margin:0; max-width:66ch; color:var(--muted); font-size:1.02rem}
+
+  .hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:26px}
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:11px 22px; border-radius:9999px;
+    font-size:.9rem; font-weight:700; text-decoration:none;
+    border:1px solid transparent;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn svg{width:17px; height:17px; flex:none}
+  .btn-primary{color:#04102b; background:linear-gradient(135deg, var(--accent-2), var(--accent)); box-shadow:0 10px 26px rgba(91,140,255,.34)}
+  .btn-ghost{color:var(--text); background:rgba(255,255,255,.04); border-color:var(--border)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08); border-color:rgba(91,140,255,.4)}
+
+  /* ============ CARDS / GRID ============ */
+  .grid{display:grid; gap:16px; grid-template-columns:repeat(auto-fit, minmax(255px,1fr))}
+
+  .card{
+    padding:22px;
+    border:1px solid var(--border); border-radius:var(--radius);
+    background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+    transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .card:hover{transform:translateY(-3px); border-color:rgba(91,140,255,.38); box-shadow:0 16px 36px rgba(0,0,0,.38)}
+  .card h3{margin:0 0 .6rem; font-size:1rem; letter-spacing:-.01em}
+  .card p{margin:0; color:var(--muted); font-size:.92rem}
+
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none}
+  .tags li{
+    font-size:.78rem; padding:5px 11px; border-radius:9999px;
+    color:#c9d6ff; background:rgba(91,140,255,.12); border:1px solid rgba(91,140,255,.24);
+  }
+
+  /* ============ PROJECTS ============ */
+  .projects{display:grid; gap:20px}
+  .project{padding:28px; position:relative; overflow:hidden}
+  .project::after{
+    content:""; position:absolute; inset-inline-end:-80px; top:-80px; width:220px; height:220px; border-radius:50%;
+    background:radial-gradient(circle, var(--glow, rgba(91,140,255,.18)), transparent 70%); pointer-events:none;
+  }
+  .project.p-hosp{--glow:rgba(34,211,238,.18)}
+  .project.p-hr{--glow:rgba(139,92,246,.2)}
+  .project.p-inv{--glow:rgba(91,140,255,.2)}
+
+  .p-head{display:flex; gap:16px; align-items:flex-start; margin-bottom:14px}
+  .p-icon{
+    flex:none; width:48px; height:48px; border-radius:14px; display:grid; place-items:center;
+    background:linear-gradient(135deg, rgba(34,211,238,.22), rgba(91,140,255,.22));
+    border:1px solid rgba(91,140,255,.3);
+  }
+  .p-icon svg{width:24px; height:24px; color:#bfe9ff}
+  .p-head h3{margin:0; font-size:1.2rem}
+  .p-tagline{margin:.2rem 0 0 !important; color:#b9c8ee !important; font-size:.93rem !important}
+
+  .p-desc{margin:0 0 16px !important; max-width:80ch}
+
+  .stats{display:flex; flex-wrap:wrap; gap:10px; margin:0 0 18px; padding:0; list-style:none}
+  .stats li{
+    display:flex; flex-direction:column; min-width:120px;
+    padding:10px 14px; border-radius:14px;
+    background:rgba(34,211,238,.07); border:1px solid rgba(34,211,238,.2);
+  }
+  .stats b{font-size:1.25rem; line-height:1.2; color:#e9f8ff}
+  .stats span{font-size:.76rem; color:var(--muted)}
+
+  .clients{margin:0 0 18px; font-size:.88rem; color:var(--muted)}
+  .clients .tags{margin-top:8px}
+  .clients .tags li{background:rgba(34,211,238,.1); border-color:rgba(34,211,238,.28); color:#cdf5ff}
+
+  .features{
+    display:grid; gap:10px 22px; margin:0 0 18px; padding:0; list-style:none;
+    grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+  }
+  .features li{position:relative; padding-inline-start:26px; font-size:.9rem; color:#c3cde6; line-height:1.55}
+  .features li::before{
+    content:""; position:absolute; inset-inline-start:0; top:.42em;
+    width:14px; height:14px; border-radius:50%;
+    background:radial-gradient(circle at center, var(--accent-2) 0 3px, rgba(34,211,238,.18) 4px 7px);
+  }
+  .features li strong{color:var(--text); font-weight:650}
+
+  .p-foot{display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding-top:14px; border-top:1px dashed var(--border)}
+  .p-foot .lbl{font-size:.78rem; color:var(--muted); margin-inline-end:4px}
+
+  /* ============ TIMELINE ============ */
+  .timeline{position:relative; padding-inline-start:30px}
+  .timeline::before{
+    content:""; position:absolute; inset-inline-start:9px; top:8px; bottom:8px; width:2px;
+    background:linear-gradient(180deg, var(--accent-2), rgba(91,140,255,.55), transparent);
+  }
+  .tl-item{position:relative; padding-bottom:30px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item::before{
+    content:""; position:absolute; inset-inline-start:-25px; top:8px;
+    width:12px; height:12px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--accent-2);
+    box-shadow:0 0 0 4px rgba(34,211,238,.14);
+  }
+  .tl-top{display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 12px; margin-bottom:.35rem}
+  .tl-top h3{margin:0; font-size:1.05rem; letter-spacing:-.01em}
+  .company{color:#b9c8ee; font-weight:600; font-size:.92rem}
+  .when{
+    display:inline-block; margin-inline-start:auto;
+    font-size:.76rem; font-weight:700; letter-spacing:.04em; color:#9fd9ff;
+    padding:3px 11px; border-radius:9999px;
+    background:rgba(34,211,238,.1); border:1px solid rgba(34,211,238,.26);
+  }
+  .when.now{color:#04102b; background:linear-gradient(135deg,var(--accent-2),var(--accent)); border-color:transparent}
+
+  .bullets{margin:.5rem 0 0; padding-inline-start:18px; color:var(--muted); font-size:.93rem}
+  .bullets li{margin-bottom:.35rem}
+  .bullets li::marker{color:var(--accent)}
+
+  .meta{margin:.15rem 0 .55rem !important; font-size:.78rem !important; letter-spacing:.03em; color:#8fa4cf !important}
+  .meta span + span::before{content:"•"; margin:0 8px; opacity:.6}
+
+  .highlight{border-color:rgba(34,211,238,.4); background:linear-gradient(180deg, rgba(34,211,238,.1), rgba(91,140,255,.05))}
+
+  /* ============ CONTACT ============ */
+  .contact-card{
+    text-align:center; padding:44px 26px;
+    border:1px solid var(--border); border-radius:24px;
+    background:linear-gradient(180deg, rgba(91,140,255,.14), rgba(34,211,238,.05));
+  }
+  .contact-card h2{margin-top:0}
+  .contact-card p{margin:.7rem auto 0; max-width:52ch; color:var(--muted)}
+  .contact-card .hero-actions{justify-content:center}
+
+  footer{padding:34px 0 18px; text-align:center; font-size:.82rem; color:#7f8db3; border-top:1px solid var(--border)}
+
+  /* ============ REVEAL ANIMATION ============ */
+  .js .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s cubic-bezier(.2,.7,.3,1)}
+  .js .reveal.in{opacity:1; transform:none}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .js .reveal{opacity:1; transform:none; transition:none}
+    *{transition:none !important; animation:none !important}
+  }
+
+  /* ============ MOBILE ============ */
+  @media (max-width:600px){
+    main{padding-top:96px}
+    .wrap{width:calc(100% - 32px)}
+    section{padding:40px 0}
+    .pill-nav{left:14px; right:14px; transform:none; width:auto; max-width:none}
+    .pill-nav a, .lang-btn{padding:8px 12px; font-size:.8rem}
+    .when{margin-inline-start:0}
+    .project{padding:20px}
+    .features{grid-template-columns:1fr}
+  }
+
+  /* ============ PRINT / PDF ============ */
+  @page{size:A4; margin:14mm 13mm}
+  @media print{
+    html{scroll-behavior:auto}
+    body, html[data-lang="ar"] body{background:#fff; color:#111; padding:0; font-size:10.5pt; line-height:1.5}
+    html[data-lang="ar"] body{line-height:1.6}
+    .sec-head p.sub{display:none}
+    .p-desc{margin-bottom:10px !important}
+    .stats{margin-bottom:10px}
+    .clients{margin-bottom:10px}
+    .features{margin-bottom:10px}
+    body::before,.pill-nav,.hero-actions,.no-print{display:none !important}
+    .print-only{display:block}
+    main{padding-top:0}
+    .js .reveal{opacity:1 !important; transform:none !important}
+    *{transition:none !important; box-shadow:none !important}
+    .wrap{width:100%}
+    section{padding:12px 0}
+    .hero{padding-top:0}
+    h1{color:#0b1020; background:none; -webkit-text-fill-color:#0b1020; font-size:26pt; margin:0}
+    h2{font-size:15pt; color:#0b1020; border-bottom:2px solid #0e7490; padding-bottom:3px}
+    .sec-head{margin-bottom:10px}
+    .sec-head p.sub{color:#444}
+    .role{color:#0e7490; margin-bottom:.4rem}
+    .lede{color:#333}
+    .eyebrow{color:#0e7490}
+    .print-contact{margin-top:8px; font-size:9.5pt; color:#222}
+    .print-contact span + span::before{content:"|"; margin:0 8px; color:#999}
+    .card,.contact-card,.project{border:1px solid #d6dbe6; background:#fff; padding:12px 14px; break-inside:avoid}
+    .project::after{display:none}
+    .project{break-inside:auto}
+    .card h3,.tl-top h3,.p-head h3{color:#0b1020}
+    .card p,.bullets,.lede,.meta,.features li,.clients,.p-tagline{color:#333 !important}
+    .features li strong{color:#111}
+    .features{gap:4px 16px}
+    .features li{font-size:9.5pt}
+    .features li::before{background:#0e7490; width:6px; height:6px; top:.6em; inset-inline-start:6px}
+    .p-icon{display:none}
+    .stats li{background:#f1f7fa; border-color:#cfe3ea; padding:6px 10px; min-width:0}
+    .stats b{color:#0b1020; font-size:12pt}
+    .stats span{color:#444}
+    .tags li,.clients .tags li{color:#222; border-color:#ccc; background:#f4f4f4; font-size:8.5pt; padding:2px 8px}
+    .tl-item::before{border-color:#0e7490; background:#fff}
+    .timeline::before{background:#ccc}
+    .tl-item{padding-bottom:14px; break-inside:avoid}
+    .when,.when.now{color:#0b1020; background:#eef4f7; border-color:#cfe3ea}
+    .company{color:#0e7490}
+    .grid{gap:10px}
+    #contact{display:none}
+    footer{border:0; padding:8px 0 0; color:#888}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== FLOATING PILL NAV ===== -->
+<nav class="pill-nav" aria-label="Section navigation">
+  <button type="button" class="lang-btn" id="langBtn" aria-label="Switch language / تغيير اللغة">
+    <span class="en">العربية</span><span class="ar">English</span>
+  </button>
+  <a href="#about"><span class="en">About</span><span class="ar">نبذة</span></a>
+  <a href="#projects"><span class="en">Projects</span><span class="ar">المشاريع</span></a>
+  <a href="#skills"><span class="en">Skills</span><span class="ar">المهارات</span></a>
+  <a href="#experience"><span class="en">Experience</span><span class="ar">الخبرات</span></a>
+  <a href="#education"><span class="en">Education</span><span class="ar">التعليم</span></a>
+  <a href="#training"><span class="en">Training</span><span class="ar">الدورات</span></a>
+  <a href="#contact"><span class="en">Contact</span><span class="ar">تواصل</span></a>
+</nav>
+
+<main>
+
+  <!-- ===== HERO ===== -->
+  <header class="wrap hero" id="about">
+    <p class="eyebrow"><span class="en">Computer Engineer</span><span class="ar">مهندس حاسوب</span></p>
+    <h1><span class="en">Ammar Aljamal</span><span class="ar">عمار الجمل</span></h1>
+    <p class="role"><span class="en">Web Developer &amp; System Architect</span><span class="ar">مطوّر ويب ومعماري أنظمة</span></p>
+    <p class="lede en">
+      I am a professional Web Developer and System Architect currently building advanced web systems
+      and business applications with Oracle APEX. I specialize in developing secure, scalable and
+      database-driven solutions tailored to real business needs.
+    </p>
+    <p class="lede ar">
+      مطوّر ويب ومعماري أنظمة محترف، أعمل حاليًا على بناء أنظمة ويب متقدمة وتطبيقات أعمال باستخدام
+      Oracle APEX. متخصص في تطوير حلول آمنة وقابلة للتوسع ومبنية على قواعد البيانات، مصمَّمة
+      لتلبية احتياجات الأعمال الفعلية.
+    </p>
+
+    <!-- Shown only in the PDF / printed version -->
+    <!-- عدّل البريد والروابط هنا وفي قسم التواصل بالأسفل -->
+    <p class="print-only print-contact">
+      <span class="en">Riyadh, Saudi Arabia</span><span class="ar">الرياض، المملكة العربية السعودية</span>
+      <span>your.email@example.com</span>
+      <span>ammar-resume.application-site.online</span>
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary en" href="assets/pdf/Ammar-Aljamal-Resume-EN.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Download PDF
+      </a>
+      <a class="btn btn-primary ar" href="assets/pdf/Ammar-Aljamal-Resume-AR.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        تحميل السيرة PDF
+      </a>
+      <a class="btn btn-ghost" href="#projects"><span class="en">View projects</span><span class="ar">استعرض المشاريع</span></a>
+      <a class="btn btn-ghost" href="#contact"><span class="en">Get in touch</span><span class="ar">تواصل معي</span></a>
+    </div>
+  </header>
+
+  <!-- ===== PROJECTS ===== -->
+  <section class="wrap" id="projects">
+    <div class="sec-head reveal">
+      <p class="eyebrow"><span class="en">Featured Work</span><span class="ar">أعمال مختارة</span></p>
+      <h2><span class="en">Complete Software Systems</span><span class="ar">أنظمة برمجية متكاملة</span></h2>
+      <p class="sub en">End-to-end business systems designed, built and deployed for real organizations across Saudi Arabia.</p>
+      <p class="sub ar">أنظمة أعمال متكاملة من التصميم إلى التشغيل، مطبّقة لدى منشآت فعلية في المملكة العربية السعودية.</p>
+    </div>
+
+    <div class="projects">
+
+      <!-- ---------- 1. HOSPITAL & CLINIC MANAGEMENT ---------- -->
+      <article class="card project p-hosp reveal">
+        <div class="p-head">
+          <div class="p-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M12 9v6"/><path d="M9 12h6"/></svg>
+          </div>
+          <div>
+            <h3><span class="en">Hospital &amp; Clinic Management System</span><span class="ar">نظام إدارة المستشفيات والعيادات</span></h3>
+            <p class="p-tagline"><span class="en">A complete healthcare platform — from reception desk to pharmacy and insurance.</span><span class="ar">منصة صحية متكاملة — من مكتب الاستقبال وحتى الصيدلية وشركات التأمين.</span></p>
+          </div>
+        </div>
+
+        <p class="p-desc en">
+          A fully integrated system that runs the daily operations of hospitals, medical centers and clinics.
+          It is suitable for every type of care environment, easy for staff to use, and easy to customize
+          to each facility's needs and organizational structure.
+        </p>
+        <p class="p-desc ar">
+          نظام متكامل يدير العمليات اليومية للمستشفيات والمراكز الطبية والعيادات، مناسب لجميع بيئات العمل
+          الصحية، سهل الاستخدام للموظفين، وسهل التعديل حسب احتياج كل منشأة وحسب هيكلها التنظيمي.
+        </p>
+
+        <ul class="stats">
+          <li><b>5+</b><span class="en">Hospitals &amp; clinics</span><span class="ar">مستشفيات وعيادات</span></li>
+          <li><b><span class="en">Riyadh · Jeddah</span><span class="ar">الرياض · جدة</span></b><span class="en">Deployed in</span><span class="ar">مطبّق في</span></li>
+          <li><b><span class="en">Full</span><span class="ar">كامل</span></b><span class="en">Pharmacy &amp; insurance link</span><span class="ar">ربط بالصيدليات والتأمين</span></li>
+        </ul>
+
+        <div class="clients">
+          <span class="en">In use at hospitals and medical centers in Riyadh and Jeddah, including:</span>
+          <span class="ar">يعمل لدى مستشفيات ومراكز طبية في الرياض وجدة، منها:</span>
+          <!-- أضف هنا أسماء المنشآت الفعلية فقط -->
+          <ul class="tags">
+            <li><span class="en">Al-Shifa</span><span class="ar">الشفاء</span></li>
+            <li><span class="en">Al-Jazeera</span><span class="ar">الجزيرة</span></li>
+            <li><span class="en">Al-Riyadh</span><span class="ar">الرياض</span></li>
+          </ul>
+        </div>
+
+        <ul class="features en">
+          <li><strong>Integrated reception</strong> — patient registration, files, check-in and queue management.</li>
+          <li><strong>Medical appointments</strong> — booking, rescheduling, reminders and doctor availability.</li>
+          <li><strong>Billing &amp; invoicing</strong> — cash and insurance invoices, payments and statements.</li>
+          <li><strong>Insurance integration</strong> — connected with insurance providers for approvals and claims.</li>
+          <li><strong>Dedicated doctor portal</strong> — daily schedule, work organization and patient-time management.</li>
+          <li><strong>Alerts &amp; reminders</strong> — smart notifications for appointments, results and follow-ups.</li>
+          <li><strong>Clinical notes system</strong> — structured notes and history for every visit.</li>
+          <li><strong>Laboratory module</strong> — test requests, results entry and status tracking.</li>
+          <li><strong>Reports &amp; lab results</strong> — send reports and test results to doctors and patients.</li>
+          <li><strong>Internal messaging</strong> — secure messaging between departments and staff.</li>
+          <li><strong>Internal pharmacy</strong> — full in-house pharmacy with stock, dispensing and expiry tracking.</li>
+          <li><strong>External pharmacy link</strong> — prescriptions connected to pharmacy systems.</li>
+        </ul>
+        <ul class="features ar">
+          <li><strong>نظام استقبال متكامل</strong> — تسجيل المرضى والملفات الطبية وتسجيل الحضور وإدارة الانتظار.</li>
+          <li><strong>إدارة المواعيد الطبية</strong> — الحجز وإعادة الجدولة والتذكير وتوفر الأطباء.</li>
+          <li><strong>إصدار الفواتير</strong> — فواتير نقدية وتأمينية، والمدفوعات وكشوف الحساب.</li>
+          <li><strong>الربط مع شركات التأمين</strong> — الموافقات والمطالبات مباشرة من النظام.</li>
+          <li><strong>صفحات مخصّصة للأطباء</strong> — جدول اليوم وتنظيم العمل وإدارة الوقت مع المرضى.</li>
+          <li><strong>المنبّهات والتذكيرات</strong> — إشعارات ذكية للمواعيد والنتائج والمتابعات.</li>
+          <li><strong>نظام الملاحظات</strong> — ملاحظات طبية منظّمة وسجل كامل لكل زيارة.</li>
+          <li><strong>إدارة المختبرات</strong> — طلبات التحاليل وإدخال النتائج ومتابعة حالتها.</li>
+          <li><strong>إرسال التقارير والتحاليل</strong> — للأطباء والمرضى بشكل فوري.</li>
+          <li><strong>نظام مراسلات داخلي</strong> — تواصل آمن بين الأقسام والموظفين.</li>
+          <li><strong>صيدلية داخلية متكاملة</strong> — مخزون وصرف أدوية ومتابعة تواريخ الانتهاء.</li>
+          <li><strong>الربط مع أنظمة الصيدليات</strong> — وصفات طبية متصلة مباشرة بالصيدليات.</li>
+        </ul>
+
+        <div class="p-foot">
+          <span class="lbl"><span class="en">Built with</span><span class="ar">التقنيات</span></span>
+          <ul class="tags"><li>Oracle APEX</li><li>Oracle Database</li><li>PL/SQL</li><li>REST APIs</li><li>JavaScript</li></ul>
+        </div>
+      </article>
+
+      <!-- ---------- 2. HRMS ---------- -->
+      <article class="card project p-hr reveal">
+        <div class="p-head">
+          <div class="p-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg>
+          </div>
+          <div>
+            <h3><span class="en">HRMS — Human Resources Management System</span><span class="ar">نظام إدارة الموارد البشرية المتكامل (HRMS)</span></h3>
+            <p class="p-tagline"><span class="en">Built for the Saudi work environment — from hiring to end of service.</span><span class="ar">مصمَّم لبيئة العمل في السعودية — من التوظيف حتى نهاية الخدمة.</span></p>
+          </div>
+        </div>
+
+        <p class="p-desc en">
+          A complete, easy-to-use HR platform used by several companies, aligned with the Saudi work environment
+          and its regulations, and connected to biometric attendance devices.
+        </p>
+        <p class="p-desc ar">
+          منصة موارد بشرية متكاملة وسهلة الاستخدام تعمل لدى عدة شركات، متوافقة مع بيئة العمل في المملكة
+          وأنظمتها، ومربوطة مع أجهزة البصمة للحضور والانصراف.
+        </p>
+
+        <ul class="stats">
+          <li><b>4+</b><span class="en">Companies using it</span><span class="ar">شركات تستخدمه</span></li>
+          <li><b><span class="en">KSA</span><span class="ar">السعودية</span></b><span class="en">Labor-law aligned</span><span class="ar">متوافق مع نظام العمل</span></li>
+          <li><b><span class="en">Biometric</span><span class="ar">البصمة</span></b><span class="en">Attendance devices</span><span class="ar">أجهزة الحضور</span></li>
+        </ul>
+
+        <!-- لإضافة أسماء الشركات الفعلية:
+        <div class="clients"><span class="en">Used by:</span><span class="ar">من عملائه:</span>
+          <ul class="tags"><li>Company 1</li><li>Company 2</li></ul></div> -->
+
+        <ul class="features en">
+          <li><strong>Biometric attendance</strong> — integration with fingerprint devices.</li>
+          <li><strong>Check-in / check-out</strong> — shifts, late arrivals, overtime and absence tracking.</li>
+          <li><strong>Interview management</strong> — candidates, interview scheduling, evaluation and hiring.</li>
+          <li><strong>Employee records</strong> — complete profiles, contracts and documents.</li>
+          <li><strong>Payroll</strong> — salaries, allowances, deductions and monthly payroll runs.</li>
+          <li><strong>Leaves &amp; vacations</strong> — requests, approvals and balances.</li>
+          <li><strong>Saudi work environment</strong> — end-of-service calculation per Saudi labor law.</li>
+          <li><strong>Document expiry alerts</strong> — Iqama, passports, contracts and licenses.</li>
+          <li><strong>Approval workflows</strong> — multi-level requests and manager approvals.</li>
+          <li><strong>Employee self-service</strong> — requests, payslips and attendance from one portal.</li>
+          <li><strong>HR reports</strong> — attendance, payroll, turnover and department reports.</li>
+          <li><strong>Simple to use</strong> — clean interface that HR teams adopt quickly.</li>
+        </ul>
+        <ul class="features ar">
+          <li><strong>نظام البصمة</strong> — ربط مباشر مع أجهزة البصمة للحضور.</li>
+          <li><strong>الدخول والخروج</strong> — الورديات والتأخير والعمل الإضافي ومتابعة الغياب.</li>
+          <li><strong>إدارة المقابلات</strong> — المرشحون وجدولة المقابلات والتقييم والتوظيف.</li>
+          <li><strong>ملفات الموظفين</strong> — بيانات كاملة والعقود والمستندات.</li>
+          <li><strong>مسيرات الرواتب</strong> — الرواتب والبدلات والاستقطاعات شهريًا.</li>
+          <li><strong>الإجازات</strong> — الطلبات والموافقات والأرصدة.</li>
+          <li><strong>متوافق مع بيئة العمل السعودية</strong> — احتساب مكافأة نهاية الخدمة حسب نظام العمل.</li>
+          <li><strong>تنبيهات انتهاء الوثائق</strong> — الإقامات والجوازات والعقود والرخص.</li>
+          <li><strong>مسارات الموافقات</strong> — طلبات متعددة المستويات وموافقات المدراء.</li>
+          <li><strong>الخدمة الذاتية للموظف</strong> — الطلبات وقسائم الرواتب والحضور من بوابة واحدة.</li>
+          <li><strong>تقارير الموارد البشرية</strong> — الحضور والرواتب ودوران الموظفين والأقسام.</li>
+          <li><strong>سهل الاستخدام</strong> — واجهة واضحة يعتاد عليها فريق الموارد البشرية بسرعة.</li>
+        </ul>
+
+        <div class="p-foot">
+          <span class="lbl"><span class="en">Built with</span><span class="ar">التقنيات</span></span>
+          <ul class="tags"><li>PHP</li><li>Laravel</li><li>MySQL</li><li>Oracle APEX</li><li>JavaScript</li></ul>
+        </div>
+      </article>
+
+      <!-- ---------- 3. INVENTORY ---------- -->
+      <article class="card project p-inv reveal">
+        <div class="p-head">
+          <div class="p-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg>
+          </div>
+          <div>
+            <h3><span class="en">Inventory Management System</span><span class="ar">نظام إدارة المخزون (Inventory Management System)</span></h3>
+            <p class="p-tagline"><span class="en">Stock, delivery, suppliers and profit — everything a business owner needs in one place.</span><span class="ar">المخزون والتوصيل والموردين والأرباح — كل ما يحتاجه صاحب العمل في مكان واحد.</span></p>
+          </div>
+        </div>
+
+        <p class="p-desc en">
+          A complete inventory and operations system used by more than 20 clients across the Kingdom,
+          with very detailed reporting that helps owners act before problems happen.
+        </p>
+        <p class="p-desc ar">
+          نظام متكامل لإدارة المخزون والعمليات يستخدمه أكثر من 20 عميلًا حول المملكة، مع تقارير
+          تفصيلية جدًا تساعد أصحاب الأعمال على اتخاذ القرار قبل حدوث المشكلة.
+        </p>
+
+        <ul class="stats">
+          <li><b>20+</b><span class="en">Clients across KSA</span><span class="ar">عميل حول المملكة</span></li>
+          <li><b>KPI</b><span class="en">Delivery performance</span><span class="ar">مؤشرات أداء التوصيل</span></li>
+          <li><b><span class="en">5 periods</span><span class="ar">5 فترات</span></b><span class="en">Profit comparison</span><span class="ar">مقارنة الأرباح</span></li>
+        </ul>
+
+        <ul class="features en">
+          <li><strong>Inventory management</strong> — items, warehouses, stock movements and transfers.</li>
+          <li><strong>Stocktaking</strong> — full and partial counts with variance reports.</li>
+          <li><strong>Customer delivery</strong> — orders, drivers, routes and delivery status.</li>
+          <li><strong>Delivery KPI system</strong> — on-time rate, delays and driver performance.</li>
+          <li><strong>Low-stock alerts</strong> — early warning when items are about to run out.</li>
+          <li><strong>Expiry tracking</strong> — reports on items approaching their expiry dates.</li>
+          <li><strong>Delayed orders</strong> — tracking and reports for late purchase and delivery orders.</li>
+          <li><strong>Supplier management</strong> — supplier details, purchases and history.</li>
+          <li><strong>Expenses &amp; profit</strong> — spending control and real profit per item and branch.</li>
+          <li><strong>Profit comparison</strong> — daily, weekly, monthly, quarterly and yearly.</li>
+          <li><strong>Detailed reports</strong> — exportable reports for every part of the business.</li>
+          <li><strong>Owner dashboard</strong> — the key numbers of the business at a glance.</li>
+        </ul>
+        <ul class="features ar">
+          <li><strong>إدارة المخزون</strong> — الأصناف والمستودعات وحركات المخزون والتحويلات.</li>
+          <li><strong>الجرد</strong> — جرد كامل وجزئي مع تقارير الفروقات.</li>
+          <li><strong>خدمة التوصيل للعميل</strong> — الطلبات والسائقون والمسارات وحالة التوصيل.</li>
+          <li><strong>نظام KPI متكامل للتوصيل</strong> — نسبة الالتزام بالوقت والتأخير وأداء السائقين.</li>
+          <li><strong>تنبيه اقتراب نفاد المواد</strong> — إنذار مبكر قبل نفاد الأصناف.</li>
+          <li><strong>تواريخ الانتهاء</strong> — تقارير بالأصناف القريبة من انتهاء صلاحيتها.</li>
+          <li><strong>تأخر الطلبيات</strong> — متابعة وتقارير لطلبيات الشراء والتوصيل المتأخرة.</li>
+          <li><strong>تفاصيل الموردين</strong> — بيانات الموردين والمشتريات والسجل الكامل.</li>
+          <li><strong>إدارة الإنفاق والربح</strong> — ضبط المصاريف والربح الفعلي لكل صنف وفرع.</li>
+          <li><strong>مقارنة الأرباح</strong> — يومي وأسبوعي وشهري وربع سنوي وسنوي.</li>
+          <li><strong>تقارير مفصّلة جدًا</strong> — قابلة للتصدير لكل جزء من العمل.</li>
+          <li><strong>لوحة تحكم لصاحب العمل</strong> — أهم أرقام المنشأة في نظرة واحدة.</li>
+        </ul>
+
+        <div class="p-foot">
+          <span class="lbl"><span class="en">Built with</span><span class="ar">التقنيات</span></span>
+          <ul class="tags"><li>Laravel</li><li>PHP</li><li>MySQL</li><li>Vue.js</li><li>REST APIs</li></ul>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section class="wrap" id="skills">
+    <div class="sec-head reveal">
+      <p class="eyebrow"><span class="en">What I do</span><span class="ar">ماذا أقدّم</span></p>
+      <h2><span class="en">Skills &amp; Expertise</span><span class="ar">المهارات والخبرات</span></h2>
+      <p class="sub en">I focus on creating clean, modern and intuitive user interfaces with strong UI/UX principles to ensure both performance and usability.</p>
+      <p class="sub ar">أركّز على بناء واجهات نظيفة وحديثة وسهلة الاستخدام وفق مبادئ UI/UX قوية، لضمان الأداء وسهولة الاستخدام معًا.</p>
+    </div>
+
+    <div class="grid">
+      <article class="card reveal">
+        <h3><span class="en">Web &amp; System Development</span><span class="ar">تطوير الويب والأنظمة</span></h3>
+        <ul class="tags">
+          <li>Oracle APEX</li>
+          <li><span class="en">Workflow Systems</span><span class="ar">أنظمة سير العمل</span></li>
+          <li><span class="en">Business Automation</span><span class="ar">أتمتة الأعمال</span></li>
+          <li><span class="en">Enterprise Applications</span><span class="ar">تطبيقات المؤسسات</span></li>
+          <li><span class="en">SQL Database Design</span><span class="ar">تصميم قواعد بيانات SQL</span></li>
+          <li><span class="en">Secure Data Architecture</span><span class="ar">هيكلة بيانات آمنة</span></li>
+        </ul>
+      </article>
+
+      <article class="card reveal">
+        <h3><span class="en">Back-End Development</span><span class="ar">تطوير الواجهة الخلفية</span></h3>
+        <ul class="tags">
+          <li>PHP</li><li>Laravel</li><li>Node.js</li><li>REST APIs</li>
+          <li><span class="en">Database Optimization</span><span class="ar">تحسين قواعد البيانات</span></li>
+          <li><span class="en">System Integration</span><span class="ar">ربط الأنظمة</span></li>
+        </ul>
+      </article>
+
+      <article class="card reveal">
+        <h3><span class="en">Front-End &amp; UI/UX</span><span class="ar">الواجهات وتجربة المستخدم</span></h3>
+        <ul class="tags">
+          <li>HTML5</li><li>CSS3</li><li>Bootstrap</li><li>JavaScript</li><li>Vue.js</li>
+          <li><span class="en">Responsive Design</span><span class="ar">تصميم متجاوب</span></li>
+          <li><span class="en">User-Centered Design</span><span class="ar">تصميم يتمحور حول المستخدم</span></li>
+        </ul>
+      </article>
+
+      <article class="card reveal">
+        <h3><span class="en">Game &amp; Application Development</span><span class="ar">تطوير الألعاب والتطبيقات</span></h3>
+        <ul class="tags">
+          <li>Unity Engine</li><li>C#</li><li>JavaScript</li>
+          <li><span class="en">3D Development</span><span class="ar">تطوير ثلاثي الأبعاد</span></li>
+          <li><span class="en">Mobile Games</span><span class="ar">ألعاب الجوال</span></li>
+          <li><span class="en">Performance Optimization</span><span class="ar">تحسين الأداء</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE ===== -->
+  <section class="wrap" id="experience">
+    <div class="sec-head reveal">
+      <p class="eyebrow"><span class="en">Career</span><span class="ar">المسيرة المهنية</span></p>
+      <h2><span class="en">Experience</span><span class="ar">الخبرات العملية</span></h2>
+    </div>
+
+    <div class="timeline">
+      <article class="tl-item reveal">
+        <div class="tl-top">
+          <h3><span class="en">Senior Web / Oracle APEX Developer</span><span class="ar">مطوّر ويب أول / مطوّر Oracle APEX</span></h3>
+          <span class="company">KSC Solutions</span>
+          <span class="when now"><span class="en">Oct 2022 — Present</span><span class="ar">أكتوبر 2022 — حتى الآن</span></span>
+        </div>
+        <ul class="bullets en">
+          <li>Designed and developed custom business applications for various clients.</li>
+          <li>Built secure admin dashboards and reporting systems.</li>
+          <li>Developed full-stack web applications using Laravel and MySQL.</li>
+          <li>Created enterprise applications using Oracle APEX and Oracle Database.</li>
+          <li>Translated business needs into scalable technical solutions.</li>
+          <li>Improved system performance, usability and security — mostly from the very beginning of each project.</li>
+        </ul>
+        <ul class="bullets ar">
+          <li>تصميم وتطوير تطبيقات أعمال مخصّصة لعملاء متعددين.</li>
+          <li>بناء لوحات تحكم إدارية آمنة وأنظمة تقارير.</li>
+          <li>تطوير تطبيقات ويب متكاملة (Full-Stack) باستخدام Laravel وMySQL.</li>
+          <li>إنشاء تطبيقات مؤسسية باستخدام Oracle APEX وOracle Database.</li>
+          <li>تحويل احتياجات الأعمال إلى حلول تقنية قابلة للتوسع.</li>
+          <li>تحسين أداء الأنظمة وسهولة استخدامها وأمانها — غالبًا من بداية كل مشروع.</li>
+        </ul>
+      </article>
+
+      <article class="tl-item reveal">
+        <div class="tl-top">
+          <h3><span class="en">Freelance Web Designer &amp; PHP / Laravel Programmer</span><span class="ar">مصمم ويب ومبرمج PHP / Laravel مستقل</span></h3>
+          <span class="company"><span class="en">Self-employed</span><span class="ar">عمل حر</span></span>
+          <span class="when"><span class="en">Since Graduation</span><span class="ar">منذ التخرج</span></span>
+        </div>
+        <ul class="bullets en">
+          <li>Developing and managing websites for various companies as full administrator.</li>
+          <li>Completing or rebuilding projects from scratch as needed.</li>
+          <li>Working with WordPress, web templates, the Laravel framework and fully custom solutions.</li>
+          <li>Troubleshooting and solving complex problems to help clients achieve their goals.</li>
+        </ul>
+        <ul class="bullets ar">
+          <li>تطوير وإدارة مواقع لشركات مختلفة بصلاحيات مدير كاملة.</li>
+          <li>استكمال المشاريع أو إعادة بنائها من الصفر حسب الحاجة.</li>
+          <li>العمل على WordPress والقوالب الجاهزة وإطار Laravel والحلول المخصّصة بالكامل.</li>
+          <li>تشخيص وحل المشكلات المعقدة لمساعدة العملاء على تحقيق أهدافهم.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== EDUCATION ===== -->
+  <section class="wrap" id="education">
+    <div class="sec-head reveal">
+      <p class="eyebrow"><span class="en">Academic Background</span><span class="ar">الخلفية الأكاديمية</span></p>
+      <h2><span class="en">Education</span><span class="ar">التعليم</span></h2>
+    </div>
+
+    <div class="grid">
+      <article class="card reveal">
+        <h3><span class="en">Bachelor of Computer Engineering</span><span class="ar">بكالوريوس هندسة الحاسوب</span></h3>
+        <p class="meta"><span><span class="en">Tafilah Technical University (TTU)</span><span class="ar">جامعة الطفيلة التقنية</span></span><span>2016</span></p>
+        <p class="en">Computer engineering foundations with a focus on software development, systems and databases.</p>
+        <p class="ar">أسس هندسة الحاسوب مع تركيز على تطوير البرمجيات والأنظمة وقواعد البيانات.</p>
+      </article>
+
+      <article class="card reveal">
+        <h3><span class="en">Communication &amp; Networking Engineering</span><span class="ar">دبلوم هندسة الاتصالات والشبكات</span></h3>
+        <p class="meta"><span><span class="en">Queen Noor Civil Aviation Technical College</span><span class="ar">كلية الملكة نور الفنية للطيران المدني</span></span><span>2012</span></p>
+        <p class="en">Networking and communication engineering fundamentals, protocols and infrastructure.</p>
+        <p class="ar">أساسيات هندسة الشبكات والاتصالات والبروتوكولات والبنية التحتية.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== TRAINING ===== -->
+  <section class="wrap" id="training">
+    <div class="sec-head reveal">
+      <p class="eyebrow"><span class="en">Continuous Learning</span><span class="ar">التعلّم المستمر</span></p>
+      <h2><span class="en">Training &amp; Certificates</span><span class="ar">الدورات والشهادات</span></h2>
+    </div>
+
+    <div class="grid">
+      <article class="card reveal">
+        <h3><span class="en">Advanced Web Development — PHP</span><span class="ar">تطوير الويب المتقدم — PHP</span></h3>
+        <p class="meta"><span><span class="en">Pioneers Academy, Amman — Jordan</span><span class="ar">أكاديمية الرواد، عمّان — الأردن</span></span><span>2018</span></p>
+        <p class="en">Advanced PHP web development covering PHP frameworks, database integration and server-side scripting.</p>
+        <p class="ar">تطوير ويب متقدم بلغة PHP يشمل أطر العمل وربط قواعد البيانات والبرمجة من جهة الخادم.</p>
+      </article>
+
+      <article class="card reveal">
+        <h3>Build Responsive Real-World Websites with HTML &amp; CSS</h3>
+        <p class="meta"><span>Udemy</span><span>2016 – 2017</span></p>
+        <p class="en">Modern HTML5, CSS3 and professional web design, including Flexbox and CSS Grid.</p>
+        <p class="ar">HTML5 وCSS3 الحديثة والتصميم الاحترافي للمواقع، بما في ذلك Flexbox وCSS Grid.</p>
+      </article>
+
+      <article class="card reveal">
+        <h3>Complete Modern PHP Developer Course</h3>
+        <p class="meta"><span>Udemy</span><span>2017</span></p>
+        <p class="en">Modern PHP with projects, challenges and theory, including SQL and MVC frameworks.</p>
+        <p class="ar">PHP الحديثة عبر مشاريع وتحديات وشرح نظري، بما في ذلك SQL وأطر MVC.</p>
+      </article>
+
+      <article class="card reveal">
+        <h3>PHP with Laravel — Become a Master in Laravel</h3>
+        <p class="meta"><span>Udemy</span><span>2018 – 2019</span></p>
+        <p class="en">Mastering Laravel and building advanced applications such as a full CMS.</p>
+        <p class="ar">إتقان Laravel وبناء تطبيقات متقدمة مثل نظام إدارة محتوى كامل.</p>
+      </article>
+
+      <article class="card reveal">
+        <h3>Oracle APEX — Build Complete Web Applications</h3>
+        <p class="meta"><span>Udemy</span><span><span class="en">Oct 2022</span><span class="ar">أكتوبر 2022</span></span></p>
+        <p class="en">End-to-end Oracle APEX application development.</p>
+        <p class="ar">تطوير تطبيقات Oracle APEX كاملة من البداية إلى النهاية.</p>
+      </article>
+
+      <article class="card reveal">
+        <h3>Creative Workflow in APEX</h3>
+        <p class="meta"><span>Udemy</span><span><span class="en">Feb 2023</span><span class="ar">فبراير 2023</span></span></p>
+        <p class="en">Design and creative workflow techniques inside Oracle APEX.</p>
+        <p class="ar">تقنيات التصميم وسير العمل الإبداعي داخل Oracle APEX.</p>
+      </article>
+
+      <article class="card reveal highlight">
+        <h3><span class="en">English Language Certificate — CEFR C2</span><span class="ar">شهادة اللغة الإنجليزية — المستوى C2</span></h3>
+        <p class="meta"><span>Education First (EF)</span><span><span class="en">Apr 2024</span><span class="ar">أبريل 2024</span></span></p>
+        <p class="en">Upper Advanced General English — CEFR Level C2.</p>
+        <p class="ar">لغة إنجليزية عامة بمستوى متقدم جدًا — المستوى C2 وفق الإطار الأوروبي.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="wrap" id="contact">
+    <div class="contact-card reveal">
+      <p class="eyebrow"><span class="en">Let's talk</span><span class="ar">لنتحدث</span></p>
+      <h2><span class="en">Open to new opportunities</span><span class="ar">متاح لفرص جديدة</span></h2>
+      <p class="en">Available for full-time roles, freelance projects and technical collaborations in Oracle APEX, Laravel, Vue.js and Unity development.</p>
+      <p class="ar">متاح للوظائف بدوام كامل والمشاريع الحرة والتعاون التقني في تطوير Oracle APEX وLaravel وVue.js وUnity.</p>
+      <div class="hero-actions">
+        <!-- عدّل البريد وروابط LinkedIn وGitHub هنا -->
+        <a class="btn btn-primary" href="mailto:your.email@example.com"><span class="en">Email me</span><span class="ar">راسلني</span></a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost en" href="assets/pdf/Ammar-Aljamal-Resume-EN.pdf" download>Download PDF</a>
+        <a class="btn btn-ghost ar" href="assets/pdf/Ammar-Aljamal-Resume-AR.pdf" download>تحميل PDF</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <p>© <span id="year">2026</span> <span class="en">Ammar Aljamal — Computer Engineer.</span><span class="ar">عمار الجمل — مهندس حاسوب.</span></p>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var root  = document.documentElement;
+  var nav   = document.querySelector('.pill-nav');
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var sections = links
+    .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+    .filter(Boolean);
+
+  /* ---------- Language toggle ---------- */
+  var TITLES = {
+    en: 'Ammar Aljamal — Computer Engineer & Oracle APEX Developer',
+    ar: 'عمار الجمل — مهندس حاسوب ومطوّر Oracle APEX'
+  };
+  function applyLang(lang) {
+    root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang);
+    root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    document.title = TITLES[lang];
+    try { localStorage.setItem('resume-lang', lang); } catch (e) {}
+    try {
+      var u = new URL(location.href);
+      u.searchParams.set('lang', lang);
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
+    currentId = null; spy();
+  }
+  document.getElementById('langBtn').addEventListener('click', function () {
+    applyLang(root.getAttribute('data-lang') === 'ar' ? 'en' : 'ar');
+  });
+  document.title = TITLES[root.getAttribute('data-lang')] || TITLES.en;
+
+  /* ---------- Active link (scroll spy) ---------- */
+  var currentId = null;
+
+  function setActive(id) {
+    if (id === currentId) return;
+    currentId = id;
+    links.forEach(function (a) {
+      var isActive = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('active', isActive);
+      if (isActive) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    if (nav.scrollWidth > nav.clientWidth) {
+      var active = nav.querySelector('a.active');
+      if (active) active.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    }
+  }
+
+  function spy() {
+    var line = window.scrollY + 140;
+    var id = sections.length ? sections[0].id : null;
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].offsetTop <= line) id = sections[i].id;
+    }
+    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 4) {
+      id = sections[sections.length - 1].id;
+    }
+    setActive(id);
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  }
+
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(function () { spy(); ticking = false; });
+    }
+  }, { passive: true });
+  window.addEventListener('resize', spy, { passive: true });
+
+  /* ---------- Reveal on scroll ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function (el, i) {
+      el.style.transitionDelay = (Math.min(i, 5) * 60) + 'ms';
+      io.observe(el);
+    });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- Footer year ---------- */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  spy();
+})();
+</script>
+</body>
+</html>
